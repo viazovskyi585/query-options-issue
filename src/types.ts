@@ -2,9 +2,9 @@ import zod, { ZodType } from 'zod';
 
 type JSONPrimitive = string | number | boolean | null;
 
-type JSONArray = JSONValue[];
+interface JSONArray extends Array<JSONValue> {}
 
-type JSONObject = { [key in string]?: JSONValue };
+interface JSONObject { [key: string]: JSONValue | undefined }
 
 export type JSONValue = JSONObject | JSONArray | JSONPrimitive;
 
